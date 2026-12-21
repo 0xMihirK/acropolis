@@ -9,7 +9,7 @@ function group(value) {
   const url=new URL(value);
   if (url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname)||!/^\?v=[a-f0-9]{16}$/.test(url.search)) return;
   const path=url.pathname.slice(scope.pathname.length);
-  if (path==='free/skin.bin.gz'||/^free\/(?:(?:top-|sky-)?(?:day|night)\.webp|depth\.png)$/.test(path)) return 'detail';
+  if (path==='free/skin.bin.gz'||/^free\/(?:(?:top-|sky-|district-)?(?:day|night)\.webp|depth\.png)$/.test(path)) return 'detail';
   if (/^(?:rooms\/[a-z0-9-]+|(?:front|orbit)\/(?:landscape|portrait)\/(?:full|ring)\/[a-z0-9-]+)\.webp$/.test(path)) return 'detail';
   if (/^(?:(?:tiles|maps|preview)\/[\w-]+|arrival)\.webp$/.test(path)) return 'small';
   if (/^(?:front|orbit)\/(?:pick\/\d{3}\.png|(?:landscape|portrait)\/(?:motion\/[a-z0-9-]+\.webp|(?:depth|ring)\/[a-z0-9-]+\.png))$/.test(path)) return 'small';
