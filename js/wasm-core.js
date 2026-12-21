@@ -1,1 +1,0 @@
-import init from"./wasm/acropolis_core.js";let core;export function loadCore(){core??=fetch(new URL("./wasm/acropolis_core_bg.wasm",import.meta.url)).then(response=>{if(!response.ok)throw new Error(`Acropolis WASM request failed: ${response.status}`);return response.arrayBuffer()}).then(module_or_path=>init({module_or_path})).catch(error=>{core=void 0;throw error});return core}

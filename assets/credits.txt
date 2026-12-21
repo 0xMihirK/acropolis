@@ -1,0 +1,19 @@
+Acropolis · Gurugram
+
+Architectural drawing by PT Design.
+Exterior visualisations produced with Blender Cycles. Poly Haven and ambientCG supplied CC0 textures, environment lighting and models. Interior concepts and the arrival film use generative imagery. The architectural plans give the measured areas.
+
+The vehicle models in the exterior scenes were modified and debadged. All four are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Suzuki Swift by CasacadeOperations
+https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0
+
+Volkswagen Polo sedan by poormancantaffor
+https://sketchfab.com/3d-models/004bef020bb34445b2b31e97552cd421
+
+Hyundai Kona 2022 by Shivshankar1
+https://sketchfab.com/3d-models/7d1d7fda8e0a445491ddff8634d8de95
+
+Chevrolet Orlando 2011 by Bekzat_Israilov
+https://sketchfab.com/3d-models/599f92e456f14cc39f65c7e9dcc21a65
