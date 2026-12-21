@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-route="explore">
+<head>
+  <meta charset="utf-8">
+  <title>Acropolis · 3D model</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta property="og:title" content="Acropolis · 3D model">
+  <meta property="og:image" content="https://0xmihirk.github.io/acropolis/renders/01-hero-day.jpg">
+  <link rel="preload" href="./renders/01-hero-day.jpg" as="image" fetchpriority="high">
+  <meta name="theme-color" content="#181b1e">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="./assets/acropolis.svg">
+  <link rel="preload" href="./assets/fonts/hanken-grotesk-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/cad2d.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/ui.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/modules/three.js",
+        "three/addons/": "./vendor/modules/addons/",
+        "three/examples/jsm/": "./vendor/modules/addons/",
+        "three-mesh-bvh": "./vendor/modules/three-mesh-bvh.js",
+        "three-gpu-pathtracer": "./vendor/modules/three-gpu-pathtracer.js",
+        "postprocessing": "./vendor/modules/postprocessing.js",
+        "n8ao": "./vendor/modules/n8ao.js",
+        "meshoptimizer/meshopt_simplifier.module.js": "./vendor/modules/meshopt-simplifier-0.25.js"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="./js/viewer3d.js">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/ui/index.js"></script>
+</head>
+<body>
+  <main id="main">
+    <section id="page-explore" data-route="explore" class="route" aria-label="Acropolis 3D model">
+      <div id="stage" class="stage">
+        <img class="poster" src="./renders/01-hero-day.jpg" alt="" fetchpriority="high" draggable="false">
+        <div id="view3d" inert></div>
+        <div id="model-load" class="loading surface" role="status">
+          <div class="load-heading"><strong id="load-label">Loading 3D model</strong><span id="load-bytes"></span></div>
+          <progress id="load-progress" aria-label="Model download"></progress>
+          <div id="model-recovery" hidden>
+            <button type="button" class="ui-btn ui-btn--primary" id="retry-model">Try again</button>
+            <a class="ui-link" href="#plans">Floor plans</a>
+            <button type="button" class="ui-link" data-credits>Credits</button>
+          </div>
+        </div>
+        <figure id="minimap" class="minimap surface" hidden>
+          <canvas id="minimap-canvas" width="400" height="400" aria-label="Floor plan with your position and view"></canvas>
+          <figcaption><strong id="walk-level"></strong><span id="walk-room"></span></figcaption>
+        </figure>
+        <div id="walk-pad" class="walk-pad" role="group" aria-label="Walk controls" hidden>
+          <div id="walk-stick" class="walk-stick" aria-label="Drag to walk" role="application"><span></span></div>
+          <div class="walk-steps surface">
+            <button type="button" data-floor-step="-1" aria-label="Floor down" data-tip="Floor down · Q"><span data-icon="chevronDown"></span></button>
+            <button type="button" data-floor-step="1" aria-label="Floor up" data-tip="Floor up · E"><span data-icon="chevronUp"></span></button>
+            <button type="button" id="exit-walk">Exit walk</button>
+          </div>
+        </div>
+        <noscript>Enable JavaScript to open the 3D model.</noscript>
+      </div>
+    </section>
+    <section id="page-plans" data-route="plans" class="route drawing-route" aria-label="Floor plans" hidden>
+      <header class="drawing-bar">
+        <a class="ui-btn ui-btn--primary" href="#explore" data-model-link>Back to 3D</a>
+        <div class="sheet-bar" id="sheets" role="group" aria-label="Drawing sheets"></div>
+      </header>
+      <div id="plans-frame" class="drawing-frame"></div>
+    </section>
+    <section id="page-section" data-route="section" class="route drawing-route" aria-label="Building section" hidden>
+      <header class="drawing-bar">
+        <a class="ui-btn ui-btn--primary" href="#explore" data-model-link>Back to 3D</a>
+        <div class="sheet-bar">
+          <a class="sheet-back" href="#plans">Floor plans</a>
+          <button id="open-cut" type="button">Open 3D cut</button>
+        </div>
+      </header>
+      <div id="section-frame" class="drawing-frame"></div>
+    </section>
+    <template id="cad-template">
+      <div class="cad-mount"></div>
+      <p class="cad-status" role="status">Loading drawing…</p>
+      <div class="cad-actions" hidden>
+        <button type="button" data-action="out" aria-label="Zoom out">−</button>
+        <button type="button" data-action="in" aria-label="Zoom in">+</button>
+        <button type="button" data-action="fit">Fit sheet</button>
+        <button type="button" data-action="measure" aria-pressed="false">Measure</button>
+      </div>
+      <output class="measure-readout" hidden></output>
+    </template>
+
+  </main>
+  <dialog id="credits" class="ui-help" aria-labelledby="credits-title">
+    <header class="ui-help-head">
+      <h2 id="credits-title">Credits &amp; licences</h2>
+      <form method="dialog"><button class="ui-icon-button" aria-label="Close credits" autofocus><span data-icon="close"></span></button></form>
+    </header>
+    <div class="credits-body">
+      <p>Acropolis, Gurugram · Architectural drawing by PT Design. Finishes, furnishings and surroundings are illustrative.</p>
+      <p>Poly Haven and ambientCG for CC0 textures, HDRIs and models.</p>
+      <p>The interactive model uses Three.js. Rendered views use Blender Cycles.</p>
+      <p>The live sky uses <a href="https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT">HYG v4.1</a> by David Nash, Astronexus. The <a href="./js/v3d/ambient/hyg-bright.js">selected and compressed star data</a> is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <details class="licences">
+        <summary>Software and typeface licences</summary>
+        <p><a href="./vendor/modules/licenses/sources.md">Dependency notices</a> include the versions, modifications and licensing notes for this build.</p>
+        <p><a href="./vendor/modules/licenses/three.txt">Three.js</a>, <a href="./vendor/modules/licenses/three-gpu-pathtracer.txt">three-gpu-pathtracer</a>, <a href="./vendor/modules/licenses/three-mesh-bvh.txt">three-mesh-bvh</a>, <a href="./vendor/modules/licenses/meshoptimizer.txt">meshoptimizer</a>, <a href="./vendor/modules/licenses/fflate.txt">fflate</a>, <a href="./vendor/modules/licenses/ktx-parse.txt">ktx-parse</a> and <a href="./vendor/modules/licenses/zstddec.txt">zstddec</a> use the MIT licence.</p>
+        <p><a href="./vendor/modules/licenses/postprocessing.txt">postprocessing</a> uses Zlib. <a href="./vendor/modules/licenses/n8ao.txt">n8ao</a> includes the CC0 dedication. <a href="./vendor/modules/licenses/zstd.txt">Zstandard</a> uses BSD and <a href="./vendor/basis/LICENSE.txt">Basis Universal</a> uses Apache 2.0.</p>
+        <p>Typefaces under the SIL Open Font Licence include <a href="./assets/fonts/OFL-BodoniModa.txt">Bodoni Moda</a>, <a href="./assets/fonts/OFL-HankenGrotesk.txt">Hanken Grotesk</a>, <a href="./assets/fonts/OFL-Arimo.txt">Arimo</a> and <a href="./assets/fonts/OFL-FiraSans.txt">Fira Sans</a>.</p>
+      </details>
+      
+      <ul>
+        <li><a href="https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0">Suzuki Swift</a> by CasacadeOperations, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified and debadged</li>
+        <li><a href="https://sketchfab.com/3d-models/004bef020bb34445b2b31e97552cd421">Volkswagen Polo sedan</a> by poormancantaffor, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified and debadged</li>
+        <li><a href="https://sketchfab.com/3d-models/7d1d7fda8e0a445491ddff8634d8de95">Hyundai Kona 2022</a> by Shivshankar1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified and debadged</li>
+        <li><a href="https://sketchfab.com/3d-models/599f92e456f14cc39f65c7e9dcc21a65">Chevrolet Orlando 2011</a> by Bekzat_Israilov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified and debadged</li>
+      </ul>
+    </div>
+  </dialog>
+</body>
+</html>
