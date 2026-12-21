@@ -38,7 +38,7 @@ function store(cache,name,key,response) {
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
   const req=event.request;
-  const bitmap=!req.destination&&req.mode==='same-origin'&&req.headers.get('accept')==='image/webp';
+  const bitmap=!req.destination&&req.mode==='same-origin'&&['image/webp','image/png'].includes(req.headers.get('accept'));
   const mesh=!req.destination&&req.mode==='same-origin'&&req.headers.get('accept')==='application/octet-stream'
     &&new URL(req.url).pathname===scope.pathname+'free/skin.bin.gz';
   if (req.method!=='GET'||(!bitmap&&!mesh&&req.destination!=='image')||req.headers.has('range')||
