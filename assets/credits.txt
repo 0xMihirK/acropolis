@@ -1,7 +1,7 @@
-Acropolis · Gurugram
+Building tour · Gurugram
 
 Architectural drawing by PT Design.
-Exterior visualisations use Blender Cycles and WebGL. Poly Haven and ambientCG supplied CC0 textures, environment lighting and models. The distant skyline, interiors and arrival film include generative imagery. Finishes and surroundings illustrate the design. The architectural plans give the measured areas.
+Exterior visualisations use Blender Cycles and WebGL. Poly Haven and ambientCG supplied CC0 textures, environment lighting and models. The distant skyline and the interiors include generative imagery. Finishes and surroundings illustrate the design. The architectural plans give the measured areas.
 
 The vehicle models in the exterior scenes were modified and debadged. All four are licensed under Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
